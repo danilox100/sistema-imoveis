@@ -12,7 +12,24 @@ model User {
   name      String
   email     String   @unique
   password  String
+  Imobis     Imobi[]
   createdAt DateTime @default(now())
 
   @@map("users")
+}
+
+model Imobi {
+  id          Int      @id @default(autoincrement())
+  tipo       String?
+  thumb       String?
+  endereco     String?
+  cidade     String?
+  uf     String?
+  valor     String?
+  descricao     String?
+  userId     Int
+  createdAt DateTime @default(now())
+  author     User     @relation(fields: [userId], references: [id])
+ 
+  @@map("imobis")
 }
